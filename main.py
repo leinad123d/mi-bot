@@ -1,13 +1,9 @@
 import os
 import logging
-from telegram import Update
-from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
-import os
-from telegram import Update
-from telegram.ext import Application, CommandHandler
-
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from telegram import Update
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 class HealthCheck(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -20,6 +16,7 @@ def run_health_server():
     HTTPServer(("0.0.0.0", port), HealthCheck).serve_forever()
 
 threading.Thread(target=run_health_server, daemon=True).start()
+
 TOKEN = os.environ.get("BOT_TOKEN")
 
 logging.basicConfig(level=logging.INFO)
@@ -39,3 +36,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
